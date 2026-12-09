@@ -1,0 +1,59 @@
+{
+  "ajuste_regua_altitude_m": 3.6,
+  "niveis_treino": [
+    2.940000057220459,
+    3.130000114440918,
+    3.180000066757202,
+    3.4600000381469727,
+    4.75,
+    5.0,
+    5.300000190734863,
+    5.5,
+    6.0,
+    6.5,
+    7.0
+  ],
+  "n_pixels_amostrados": 150000,
+  "n_linhas_treino": 1650000,
+  "metricas": {
+    "modelo": {
+      "acuracia": 0.9585139393939394,
+      "f1": 0.9223137456958873,
+      "iou": 0.8558276975439824,
+      "auc": 0.9902830088769423
+    },
+    "banheira": {
+      "acuracia": 0.9358418181818182,
+      "f1": 0.8815195262616552,
+      "iou": 0.788140291189273
+    },
+    "observada_2024": {
+      "iou_modelo": 0.7911951961064653,
+      "iou_banheira": 0.7430579342787331,
+      "acuracia_modelo": 0.9372035107486403,
+      "acuracia_banheira": 0.921011665639978
+    }
+  },
+  "importancia_ganho": {
+    "nivel": 42383.5,
+    "elevacao": 86386.0,
+    "declividade": 148892.8,
+    "tpi_300": 707555.3,
+    "rel_min_900": 502085.5,
+    "dist_agua": 285873.6,
+    "cota_fisica": 325062.2,
+    "margem_fisica": 9986405.2,
+    "margem_elev": 1496125.4
+  },
+  "colunas": [
+    "nivel",
+    "elevacao",
+    "declividade",
+    "tpi_300",
+    "rel_min_900",
+    "dist_agua",
+    "cota_fisica",
+    "margem_fisica",
+    "margem_elev"
+  ]
+}
