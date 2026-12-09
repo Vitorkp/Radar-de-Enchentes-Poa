@@ -66,6 +66,7 @@ class Situacao:
 
     @property
     def risco(self) -> str:
+        """alto, moderado, baixo ou muito baixo."""
         if self.cota_corte == float("inf"):
             return "muito baixo"
         if self.nivel_atual is not None and self.nivel_atual >= self.cota_corte:
@@ -75,12 +76,25 @@ class Situacao:
                 return "alto"
             if self.chance_alagar >= 0.1:
                 return "moderado"
-        folga = self.cota_corte - (self.nivel_atual or config.COTA_ALERTA)
-        if folga < 0.5:
+        folga = self.cota_corte - (self.nivel_atual if self.nivel_atual is not None else config.COTA_ALERTA)
+        if folga < 0.5 or self.cota_corte <= config.COTA_INUNDACAO:
             return "moderado"
-        if self.cota_corte <= config.PICO_2024:
-            return "baixo agora, mas o local alagou em cheias como a de 2024"
         return "baixo"
+
+    @property
+    def nota_risco(self) -> str:
+        """Explicação curta da classificação."""
+        if self.risco == "muito baixo":
+            return "o modelo não vê inundação pelo Guaíba neste ponto, mesmo com o rio a 8 m"
+        if self.nivel_atual is not None and self.nivel_atual >= self.cota_corte:
+            return "o nível atual do rio já passou da cota de corte do endereço"
+        if self.chance_alagar is not None and self.chance_alagar >= 0.1:
+            return f"{self.chance_alagar:.0%} dos cenários da previsão passam da cota do endereço"
+        if self.cota_corte <= config.COTA_INUNDACAO:
+            return "o local alaga já em cheias comuns do Guaíba (abaixo da cota de inundação de 3,00 m)"
+        if self.cota_corte <= config.PICO_2024:
+            return "longe de alagar agora, mas o local alagaria numa cheia como a de 2024"
+        return "o local só alagaria numa cheia maior que a de 2024"
 
     def resumo(self) -> str:
         cota = "não alaga até 8 m" if self.cota_corte == float("inf") else m(self.cota_corte)
@@ -100,7 +114,7 @@ class Situacao:
             linhas.append(f"Cenários de previsão que passam da cota do endereço: {self.chance_alagar:.0%}")
         if self.profundidade_pico:
             linhas.append(f"Lâmina d'água estimada no pico previsto: cerca de {self.profundidade_pico:.1f} m (estimativa grosseira)")
-        linhas.append(f"Classificação de risco do sistema: {self.risco}")
+        linhas.append(f"Classificação de risco do sistema: {self.risco} ({self.nota_risco})")
         return "\n".join(linhas)
 
 
@@ -236,7 +250,7 @@ def _plano_offline(sit: Situacao, perfil: Perfil, trechos: list[Trecho]) -> str:
 
     return (
         f"### Seu risco em uma frase\n{frase}\n\n"
-        f"**Classificação:** {sit.risco}. *Estimativa de um modelo: a palavra final é sempre da Defesa Civil.*\n\n"
+        f"**Classificação:** {sit.risco}, {sit.nota_risco}. *Estimativa de um modelo: a palavra final é sempre da Defesa Civil.*\n\n"
         f"### O que fazer agora\n{lista(agora)}\n\n"
         f"### Se a água começar a subir\n{lista(subir)}\n\n"
         f"### Cuidados com a sua família\n{lista(familia)}\n\n"

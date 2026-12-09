@@ -56,11 +56,15 @@ class Diagnostico:
     def probabilidade(self, nivel: float) -> float:
         return float(np.interp(nivel, self.niveis, self.probabilidades))
 
-    def profundidade(self, nivel: float, ajuste: float) -> float:
-        """Lâmina d'água estimada (m) se o rio chegar em `nivel`. Estimativa grosseira."""
-        if nivel < self.cota_corte:
+    def profundidade(self, nivel: float) -> float:
+        """Lâmina d'água estimada (m) se o rio chegar em `nivel`.
+
+        Supõe a superfície da água plana: a lâmina é o quanto o rio passou da
+        cota de corte do ponto. É uma estimativa grosseira.
+        """
+        if not np.isfinite(self.cota_corte) or nivel < self.cota_corte:
             return 0.0
-        return float(max(0.0, nivel + ajuste - self.elevacao))
+        return float(nivel - self.cota_corte)
 
 
 def diagnosticar(modelo, meta: dict, grade, lat: float, lon: float) -> Diagnostico | None:
