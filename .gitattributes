@@ -1,0 +1,8 @@
+# arquivos que não podem ter as quebras de linha convertidas no Windows
+models/*.txt -text
+*.tif binary
+*.shp binary
+*.shx binary
+*.dbf binary
+*.sbn binary
+*.sbx binary

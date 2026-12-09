@@ -11,7 +11,10 @@ NIVEIS = np.round(np.arange(config.NIVEL_MIN, config.NIVEL_MAX + 1e-9, config.PA
 
 
 def carregar():
-    modelo = lgb.Booster(model_file=str(config.MODELO_TXT))
+    # lê como texto e normaliza as quebras de linha: no Windows o git pode
+    # converter o arquivo para CRLF, e o LightGBM não aceita esse formato
+    texto = config.MODELO_TXT.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    modelo = lgb.Booster(model_str=texto)
     meta = json.loads(config.MODELO_META.read_text())
     return modelo, meta
 
