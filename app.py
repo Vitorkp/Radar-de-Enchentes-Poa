@@ -23,7 +23,6 @@ st.set_page_config(page_title="Radar de Enchentes POA", page_icon="🌊", layout
 CENTRO_POA = (-30.05, -51.18)
 
 
-# ---------------------------------------------------------------- recursos
 @st.cache_resource(show_spinner="Carregando relevo e modelo…")
 def recursos():
     grade = atributos.calcular_grade()
@@ -63,7 +62,6 @@ def overlay_mancha(mapa, nivel, sistema_funciona, nome="Área alagada (modelo)")
     folium.raster_layers.ImageOverlay(url, bounds=terr.limites_folium, name=nome, opacity=0.75).add_to(mapa)
 
 
-# ---------------------------------------------------------------- barra lateral
 with st.sidebar:
     st.title("🌊 Radar de Enchentes POA")
     st.caption("Risco de inundação e plano de ação por endereço em Porto Alegre")
@@ -98,7 +96,6 @@ aba_endereco, aba_simulacao, aba_chat, aba_sobre = st.tabs(
     ["📍 Meu endereço", "🗺️ Simulação por bairro", "💬 Pergunte à Defesa Civil", "🧠 Como funciona"]
 )
 
-# ---------------------------------------------------------------- aba 1: endereço
 with aba_endereco:
     st.header("A partir de que nível do Guaíba a sua rua alaga?")
     col_busca, col_mapa = st.columns([1, 1.3])
@@ -232,7 +229,7 @@ with aba_endereco:
     else:
         st.info("Digite um endereço ou clique no mapa para ver o risco do local.")
 
-# ---------------------------------------------------------------- aba 2: simulação
+
 with aba_simulacao:
     st.header("E se o Guaíba chegar a…")
     c1, c2 = st.columns([2, 1])
@@ -299,7 +296,6 @@ with aba_simulacao:
     st.caption("Pessoas expostas = população do bairro (Censo 2022) × fração da área alagada. "
                "Supõe população espalhada por igual no bairro: é uma estimativa para comparar bairros, não uma contagem.")
 
-# ---------------------------------------------------------------- aba 3: chat
 with aba_chat:
     st.header("Pergunte sobre enchentes")
     st.caption("As respostas usam só as orientações da Defesa Civil e do Ministério da Saúde que estão na base do sistema.")
@@ -321,7 +317,6 @@ with aba_chat:
             st.markdown(texto, unsafe_allow_html=True)
         st.session_state["chat"].append({"papel": "assistant", "texto": texto})
 
-# ---------------------------------------------------------------- aba 4: sobre
 with aba_sobre:
     st.header("Como a IA funciona aqui")
     st.markdown(
