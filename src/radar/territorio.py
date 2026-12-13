@@ -15,7 +15,7 @@ from shapely.geometry import Point
 from . import config
 
 URL_NOMINATIM = "https://nominatim.openstreetmap.org/search"
-# caixa de Porto Alegre para restringir a busca (lon/lat)
+
 VIEWBOX = "-51.32,-29.92,-51.00,-30.28"
 
 
