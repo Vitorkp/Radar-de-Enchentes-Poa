@@ -26,7 +26,7 @@ def cota_de_corte_lote(modelo, estaticos: dict, ajuste: float, limiar: float = 0
     """
     n = len(next(iter(estaticos.values())))
     lo = np.zeros(n, dtype=int)
-    hi = np.full(n, len(NIVEIS), dtype=int)  # hi == len -> não alaga na faixa
+    hi = np.full(n, len(NIVEIS), dtype=int)  
     while True:
         ativo = lo < hi
         if not ativo.any():
@@ -50,8 +50,8 @@ class Diagnostico:
     lon: float
     elevacao: float
     distancia_agua: float
-    cota_corte: float          # nível do Guaíba a partir do qual o ponto alaga (inf = não alaga até 8 m)
-    cota_fisica: float         # mesma ideia, pela regra física pura (banheira)
+    cota_corte: float          
+    cota_fisica: float         
     niveis: np.ndarray
     probabilidades: np.ndarray
 
@@ -76,8 +76,7 @@ def diagnosticar(modelo, meta: dict, grade, lat: float, lon: float) -> Diagnosti
     lin, col = pos
     ajuste = meta["ajuste_regua_altitude_m"]
 
-    # usa a mediana de uma janela 3x3 para não depender de um único pixel
-    # (o Copernicus é um modelo de superfície e pega telhados e árvores)
+    
     l0, l1 = max(0, lin - 1), min(grade.shape[0], lin + 2)
     c0, c1 = max(0, col - 1), min(grade.shape[1], col + 2)
     est = {k: np.array([np.median(v)], dtype="float32") for k, v in grade.estaticos(
