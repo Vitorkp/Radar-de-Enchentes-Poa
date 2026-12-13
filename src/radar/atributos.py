@@ -14,7 +14,6 @@ from skimage.morphology import reconstruction
 
 from . import config
 
-# ordem das colunas que o modelo recebe
 COLUNAS = [
     "nivel",          # nível do Guaíba no cenário (m, régua do Cais Mauá)
     "elevacao",       # elevação do pixel (m, Copernicus)
@@ -90,9 +89,7 @@ def calcular_grade() -> Grade:
     # distância até a água mais próxima, em metros
     dist_agua = ndimage.distance_transform_edt(~agua, sampling=(dy, dx)).astype("float32")
 
-    # "cota física": menor nível de água que alcança o pixel partindo do rio,
-    # passando só por terreno mais baixo que esse nível (método da banheira
-    # com conectividade). É uma reconstrução morfológica por erosão.
+    # "cota física": menor nível de água que alcança o pixel partindo do rio
     semente = np.where(agua, z, z.max()).astype("float32")
     cota_fisica = reconstruction(semente, z, method="erosion").astype("float32")
 
