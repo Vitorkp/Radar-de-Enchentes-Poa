@@ -33,15 +33,15 @@ def nivel_atual(timeout: float = 10) -> Leitura | None:
         "dataFim": fim.strftime("%d/%m/%Y"),
     }
     try:
-        r = requests.get(URL_ANA, params=params, timeout=timeout)
-        r.raise_for_status()
-        raiz = ET.fromstring(r.content)
+        r = requests.get(URL_ANA, params=params, timeout=timeout)  # Tenta acessar o serviço da ANA e interpretar a resposta.
+        r.raise_for_status()   # Verifica se a resposta HTTP foi bem-sucedida.
+        raiz = ET.fromstring(r.content)   # Interpreta o conteúdo XML recebido da ANA.
     except (requests.RequestException, ET.ParseError):
         return None
 
     leituras = []
     for reg in raiz.iter():
-        if not reg.tag.endswith("DadosHidrometereologicos"):
+        if not reg.tag.endswith("DadosHidrometereologicos"): # Procura os registros que contêm dados hidrometeorológicos.
             continue
         campos = {filho.tag.split("}")[-1]: (filho.text or "").strip() for filho in reg}
         nivel, data = campos.get("Nivel"), campos.get("DataHora")
