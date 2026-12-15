@@ -17,11 +17,12 @@ URL_ANA = "https://telemetriaws1.ana.gov.br/ServiceANA.asmx/DadosHidrometeorolog
 
 @dataclass
 class Leitura:
-    nivel_m: float
-    quando: datetime
-    fonte: str
+    nivel_m: float # Nível do Guaíba em metros.
+    quando: datetime  # Data e horário em que a medição foi realizada.
+    fonte: str  # Identifica a origem da informação, neste caso, a telemtria da ANA.
 
-
+# Função responsável por buscar o nível atual do Guaíba.
+# timeout=10 significa que a requisição terá até 10 segundos para responder.
 def nivel_atual(timeout: float = 10) -> Leitura | None:
     """Última leitura de nível da estação do Cais Mauá. None se não der."""
     fim = datetime.now()
