@@ -74,12 +74,24 @@ with st.sidebar:
     st.subheader("Nível do Guaíba")
     leitura = leitura_ana()
     if leitura:
-        st.metric("Cais Mauá agora", m(leitura.nivel_m), help=f"{leitura.fonte}, {leitura.quando:%d/%m %H:%M}")
-        padrao = leitura.nivel_m
-    else:
-        st.caption("Não consegui ler a telemetria da ANA agora. Informe o nível do boletim oficial.")
-        padrao = 1.50
-    nivel_atual = st.number_input("Nível atual (m)", 0.0, 8.0, float(padrao), 0.05, format="%.2f")
+    st.metric(
+        "Cais Mauá agora",
+        m(leitura.nivel_m),
+        help=f"Fonte: {leitura.fonte}"
+    )
+
+    # Exibe a data e o horário da última medição recebida da ANA.
+    st.caption(
+        f"🕒 Última leitura: {leitura.quando:%d/%m/%Y às %H:%M}"
+    )
+
+    padrao = leitura.nivel_m
+
+else:
+    st.caption("Não consegui ler a telemetria da ANA agora. Informe o nível do boletim oficial.")
+    padrao = 1.50
+
+nivel_atual = st.number_input("Nível atual (m)", 0.0, 8.0, float(padrao), 0.05, format="%.2f")
 
     tem_previsao = st.checkbox("Tenho uma previsão de pico (boletim oficial)")
     faixa = None
